@@ -1,5 +1,7 @@
 # Enterprise Edition
 
+> **Status: design notes only.** The API described below is not implemented. `api/routes.ts` contains types and comments, with no route handlers or server, so the steps here will not start a working enterprise API.
+
 Enterprise features for contextualized AI training using your codebase.
 
 ## Quick Start

@@ -1,31 +1,12 @@
 # LLM/Agent Engineering Academy
 
-**The open-source AI training platform that uses your codebase as the curriculum.**
+**Open-source, static-site courses on building LLM agents, with interactive playgrounds.**
 
-6 academies. 70+ modules. Interactive playgrounds. Free forever.
-
-Enterprise edition: connect your repo, and every example becomes your code, your products, your production incidents.
+6 academies, 74 chapters, free.
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-blue?style=for-the-badge)](https://aptsalt.github.io/context-engineering-academy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/aptsalt/context-engineering-academy?style=for-the-badge)](https://github.com/aptsalt/context-engineering-academy)
-
----
-
-## The Problem
-
-Every enterprise is paying for **two things separately**:
-
-1. **AI/LLM upskilling** — generic Coursera courses, external workshops, tutorials disconnected from daily work
-2. **Internal onboarding** — learning the codebase, products, systems, and incidents
-
-These are separate budgets, separate teams, separate timelines. Neither works well alone.
-
-## The Solution
-
-**One platform that does both.** When you teach "how to build a RAG pipeline," don't use a fake e-commerce dataset — use **your company's actual knowledge base**. When you teach "context engineering anti-patterns," show **your own production incidents** where context rot caused agent failures.
-
-Your engineers learn AI patterns **AND** your product domain. One training budget, 2x the value.
 
 ---
 
@@ -37,7 +18,7 @@ Your engineers learn AI patterns **AND** your product domain. One training budge
 
 ### Interactive Playgrounds
 
-Toggle context components on/off and watch the agent's response quality change in real-time. Each playground has 3 scenarios, 6 toggleable components, and quality scores from 0-100.
+Toggle context components on/off and watch the agent's response quality change in real-time. Playgrounds offer toggleable context components and quality scores from 0-100; the Context Engineering playground has 5 scenarios and the other five have 3 each.
 
 | Empty (Score: 12) | Partial (Score: 55) | Full (Score: 95) |
 |:---:|:---:|:---:|
@@ -55,10 +36,10 @@ Toggle context components on/off and watch the agent's response quality change i
 
 ## Academies
 
-| Academy | Modules | What You Learn |
+| Academy | Chapters | What You Learn |
 |---------|:-------:|----------------|
 | **Context Engineering** | 11 | System prompts, tools, memory, RAG, few-shot, conversation history. The 6 core components and 4 strategies (Write, Select, Compress, Isolate). |
-| **Agent Observability** | 9 | Tracing, structured logging, metrics, dashboards, cost tracking. LangSmith, Phoenix, Langfuse, Braintrust. |
+| **Agent Observability** | 13 | Tracing, structured logging, metrics, dashboards, cost tracking. LangSmith, Phoenix, Langfuse, Braintrust. |
 | **LLM Evals** | 13 | Golden datasets, LLM-as-judge, regression testing, CI/CD pipelines. promptfoo, Braintrust, eval-driven development. |
 | **Agentic RAG** | 13 | Chunking strategies, hybrid search, reranking, Self-RAG, corrective RAG, Graph RAG, multimodal RAG. |
 | **Multi-Agent Orchestration** | 12 | Sequential, parallel, hierarchical, swarm patterns. CrewAI, AutoGen, LangGraph. Task decomposition, error recovery. |
@@ -73,79 +54,40 @@ Each academy includes:
 
 ---
 
-## Enterprise Edition
+## Enterprise edition (design stage, not implemented)
 
-### How It Works
+The idea is to replace the generic examples with ones built from a team's own codebase, docs and incidents. What exists in this repo today:
 
-```
-Your Assets                    Contextualization Engine         Your Academy
-───────────────               ────────────────────────         ─────────────
-GitHub repos          ──┐
-Product docs          ──┤     ┌──────────────────────┐
-Support tickets       ──┼───▶ │ Ingest → Chunk →      │ ───▶  Domain-specific
-Incident reports      ──┤     │ Generate examples     │       code examples,
-API specs             ──┤     │ Build scenarios       │       real playground
-Internal tools        ──┘     │ Create anti-patterns  │       scenarios from
-                              └──────────────────────┘       your actual systems
-```
+- `enterprise/api/routes.ts`: TypeScript request and response types and notes for a planned API (`/api/ingest`, `/api/contextualize/:academy`, `/api/scenarios/:academy`, `/api/progress/:team`). There are no route handlers and no server.
+- `src/lib/content-provider.ts`: an interface that separates course content from the UI.
 
-### API
-
-| Endpoint | Purpose |
-|----------|---------|
-| `POST /api/ingest` | Accept codebase, docs, tickets, incidents |
-| `POST /api/contextualize/:academy` | Generate enterprise-specific module content |
-| `GET /api/scenarios/:academy` | Return playground scenarios using your data |
-| `GET /api/progress/:team` | Track completion, skill gaps, ROI |
-
-### Why Enterprise
-
-| Feature | Generic Academy | Enterprise Edition |
-|---------|:-:|:-:|
-| Code examples | Fake e-commerce app | **Your actual codebase** |
-| Playground scenarios | Generic support bot | **Your product workflows** |
-| Anti-patterns | Textbook examples | **Your production incidents** |
-| Eval datasets | Synthetic queries | **Your real user queries** |
-| Onboarding value | Zero | **Engineers learn your product too** |
-
-### Business Model
-
-| Layer | Access |
-|-------|--------|
-| **Open Source Academy** | Free forever — 6 academies, 70+ modules, playgrounds |
-| **Contextualization API** | Paid — ingest enterprise assets, generate domain-specific content |
-| **Hosted Enterprise Instance** | SaaS — branded academy with SSO, progress tracking, analytics |
-| **LMS Integration SDK** | Paid — embed into Workday, Cornerstone, or custom LMS |
+See [enterprise/README.md](enterprise/README.md) for the design notes.
 
 ---
 
 ## Getting Started
 
+Requires Node.js 22.12 or newer (`.nvmrc` pins 26, which CI uses).
+
 ```bash
-# Clone
 git clone https://github.com/aptsalt/context-engineering-academy.git
 cd context-engineering-academy
+npm ci
+npm run dev        # http://localhost:3000/context-engineering-academy
 
-# Install
-npm install
-
-# Dev server
-npm run dev
-
-# Build for production
-npm run build
+npm run lint
+npm run typecheck
+npm run build      # static export to out/
 ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router, static export)
-- **Language:** TypeScript (strict mode)
-- **UI:** React 19, Tailwind CSS 4, shadcn/ui
-- **Icons:** Lucide React
+- **Framework:** Next.js 16.5 (App Router, static export)
+- **Language:** TypeScript 6.0 (strict mode)
+- **UI:** React 19.3, Tailwind CSS 4.3, shadcn/ui
+- **Icons:** Lucide React 1.x
 - **State:** React hooks only (no external state library)
-- **Deployment:** GitHub Pages (zero infrastructure cost)
+- **Deployment:** GitHub Pages
 
 ## Architecture
 
@@ -173,7 +115,7 @@ src/
     ├── academies.ts                  # Academy registry (decoupled content layer)
     ├── data.ts                       # Content data (swappable per enterprise)
     ├── playground-data.ts            # Playground types & scoring logic
-    └── scenarios/                    # Scenario data (6 academies x 3 scenarios)
+    └── scenarios/                    # Scenario data (5 context scenarios, 3 for each other academy)
 ```
 
 ### Content Layer (Enterprise-Ready)
@@ -190,7 +132,7 @@ All module content lives in TypeScript data files under `src/lib/`. The content 
 
 ## Contributing
 
-PRs welcome. This is an open-source project — contributions to modules, playgrounds, or the enterprise API are all valued.
+PRs welcome. This is an open-source project — contributions to modules, playgrounds, or the enterprise design are all valued.
 
 ## License
 

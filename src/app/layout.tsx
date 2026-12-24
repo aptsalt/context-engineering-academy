@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | LLM/Agent Engineering Academy",
   },
   description:
-    "The open-source AI training platform that uses your codebase as the curriculum. 6 academies, 70+ modules, interactive playgrounds. Enterprise edition contextualizes everything with your actual code.",
+    "The open-source AI training platform. 6 academies, 70+ modules, interactive playgrounds.",
   keywords: [
     "context engineering",
     "LLM",
@@ -32,7 +32,6 @@ export const metadata: Metadata = {
     "MCP",
     "Model Context Protocol",
     "AI training platform",
-    "enterprise AI training",
     "AI upskilling",
   ],
   authors: [{ name: "LLM/Agent Engineering Academy" }],
@@ -42,14 +41,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "LLM/Agent Engineering Academy — Master Every Layer of the AI Agent Stack",
     description:
-      "6 academies, 70+ modules, interactive playgrounds. Free & open source. Enterprise edition uses your codebase as the curriculum.",
+      "6 academies, 70+ modules, interactive playgrounds. Free & open source.",
     siteName: "LLM/Agent Engineering Academy",
   },
   twitter: {
     card: "summary_large_image",
     title: "LLM/Agent Engineering Academy",
     description:
-      "The open-source AI training platform. 6 academies covering context engineering, observability, evals, RAG, multi-agent orchestration, and tool design. Enterprise edition uses your codebase.",
+      "The open-source AI training platform. 6 academies covering context engineering, observability, evals, RAG, multi-agent orchestration, and tool design.",
   },
   robots: {
     index: true,

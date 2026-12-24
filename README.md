@@ -94,7 +94,7 @@ npm run build      # static export to out/
 ```
 src/
 ├── app/                              # Next.js App Router pages
-│   ├── page.tsx                      # Homepage + enterprise section
+│   ├── page.tsx                      # Homepage
 │   ├── globals.css                   # OKLch color system
 │   ├── context-engineering-academy/  # Academy page + playground
 │   ├── agent-observability-academy/

@@ -105,6 +105,8 @@ npm run build      # static export to out/
 
 ## Architecture
 
+Design, trade-offs and what is not built: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ```
 src/
 ├── app/                              # Next.js App Router pages

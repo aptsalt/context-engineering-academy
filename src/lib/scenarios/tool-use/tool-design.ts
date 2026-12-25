@@ -460,7 +460,7 @@ move_file({ "source_path": "/tmp/report.pdf", "destination_path": "/archive/2024
     {
       id: "names-are-api",
       title: "Names Are Your API",
-      description: "Clear verb_noun tool names eliminate 40% of tool selection errors. The model matches intent to name before reading descriptions. Bad names force the model to guess, and it often guesses wrong.",
+      description: "Clear verb_noun tool names make the right tool easier to pick, because the name itself states the intent. Vague names leave the model relying on the description alone. Measure selection accuracy on your own tool set before and after renaming.",
       linkedComponents: ["clear-names", "descriptions"],
     },
     {

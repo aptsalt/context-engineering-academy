@@ -441,7 +441,7 @@ Before final output, verify:
       id: "synthesis-is-the-product",
       title: "Synthesis Is the Product",
       description:
-        "Raw data is not research. The jump from score 82 to 95 came entirely from synthesis — an executive summary, structured comparison table, confidence levels, and actionable conclusions. The same data, organized differently, becomes dramatically more useful.",
+        "Raw data is not research. In this scripted demo the step from 82 to 95 is assigned to synthesis — an executive summary, structured comparison table, confidence levels, and actionable conclusions. The same data, organized differently, is easier to use.",
       linkedComponents: ["answer-synthesis"],
     },
   ],

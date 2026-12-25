@@ -365,19 +365,19 @@ User: "This is the format they like. Always cite specific numbers with sources."
     {
       id: "compress-dont-truncate",
       title: "Compress, Don't Truncate",
-      description: "RAG documents are pre-compressed summaries, not truncated full reports. Each source contributes 3-4 key data points. This delivers the same analytical value at 40% fewer tokens.",
+      description: "RAG documents are pre-compressed summaries, not truncated full reports. Each source contributes 3-4 key data points. The aim is to keep the facts the task needs while spending fewer tokens.",
       linkedComponents: ["rag"],
     },
     {
       id: "signal-density",
       title: "Signal Density Over Volume",
-      description: "The system prompt is only 220 tokens but packs constraints, structure, and anti-patterns. More tokens ≠ better results. A 220-token prompt with high signal beats a 500-token prompt with filler.",
+      description: "The system prompt is only 220 tokens but packs constraints, structure, and anti-patterns. More tokens ≠ better results: filler costs tokens without adding instructions.",
       linkedComponents: ["system-prompt"],
     },
     {
       id: "every-token-earns-its-place",
       title: "Every Token Earns Its Place",
-      description: "Compare the 'Data Dump' (RAG-only) response to the 'Board-Ready Final'. The same data points are used, but structured context turns raw data into actionable intelligence. Token cost is similar; value is 5x higher.",
+      description: "Compare the 'Data Dump' (RAG-only) response to the 'Board-Ready Final'. The same data points are used, but structured context turns raw data into something a reader can act on.",
       linkedComponents: ["system-prompt", "rag", "few-shot"],
     },
     {

@@ -899,11 +899,11 @@ export const resources: Resource[] = [
       "Anthropic's official guide to evaluating prompts systematically, including rubric design and scoring methodologies.",
   },
   {
-    title: "The Eval Gap: Why Offline Metrics Don't Predict Online Performance",
-    url: "https://www.latent.space/p/eval-gap",
+    title: "AI Evals: Everything You Need to Know",
+    url: "https://hamel.dev/blog/posts/evals-faq/",
     type: "blog",
-    source: "Latent Space",
+    source: "Hamel Husain",
     description:
-      "Analysis of why eval scores often don't correlate with production quality, and strategies for closing the gap.",
+      "A question-and-answer guide to evaluating LLM applications.",
   },
 ];

@@ -20,7 +20,8 @@ export function PrinciplesPanel({
     <div className="space-y-4">
       <p className="text-xs text-muted-foreground">
         Key context engineering principles demonstrated by this scenario. Linked
-        components light up as you enable them.
+        components light up as you enable them. Any scores or figures below belong
+        to the scripted scenario and were not measured.
       </p>
       <div className="space-y-3">
         {principles.map((principle) => {

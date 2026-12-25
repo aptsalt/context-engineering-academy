@@ -954,12 +954,12 @@ export const resources: Resource[] = [
       "Charity Majors' team explains the difference between monitoring and observability. Essential reading for understanding observability principles.",
   },
   {
-    title: "Observability for LLM-based Agents",
-    url: "https://blog.langchain.com/observability-for-llm-applications/",
+    title: "AI Agent Observability: Evolving Standards and Best Practices",
+    url: "https://opentelemetry.io/blog/2025/ai-agent-observability/",
     type: "blog",
-    source: "LangChain",
+    source: "OpenTelemetry",
     description:
-      "LangChain's guide to building observable LLM applications. Covers tracing, evaluation, and production monitoring patterns.",
+      "OpenTelemetry's post on observability standards for AI agents and how to instrument them.",
   },
   {
     title: "Building Observable AI Systems",

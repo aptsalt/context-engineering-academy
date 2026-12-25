@@ -407,7 +407,7 @@ Fix: Re-embed all documents with the new model, or revert to old model.
       id: "layers-compound",
       title: "Observability Layers Compound",
       description:
-        "Logs tell you what happened. Traces tell you where. Metrics tell you how much. Alerts tell you when. Each layer alone gives partial visibility — together they give you full situational awareness. The jump from 25 to 65 happens when you combine these three core layers.",
+        "Logs tell you what happened. Traces tell you where. Metrics tell you how much. Alerts tell you when. Each layer alone gives partial visibility — together they give you full situational awareness. In this scripted demo the step from 25 to 65 is assigned to combining the core layers.",
       linkedComponents: ["structured-logging", "distributed-tracing", "metrics-dashboard"],
     },
     {
@@ -428,7 +428,7 @@ Fix: Re-embed all documents with the new model, or revert to old model.
       id: "cost-as-signal",
       title: "Cost Is an Observability Signal",
       description:
-        "Cost anomalies often surface problems before quality metrics do. A 153x spike in embedding costs was the earliest signal that something changed in the pipeline. Tracking cost per component turns your bill into a monitoring dashboard.",
+        "Cost anomalies can surface problems before quality metrics do. In this invented incident, a 153x spike in embedding costs was the earliest signal that something changed in the pipeline. Tracking cost per component turns your bill into a monitoring dashboard.",
       linkedComponents: ["cost-tracking"],
     },
   ],

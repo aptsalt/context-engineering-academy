@@ -558,7 +558,7 @@ Checkpoints feed the monitoring dashboard:
       id: "parallel-where-possible",
       title: "Parallelize Where Possible",
       description:
-        "The orchestrator enables parallel batch processing within stages. Extracting from 3 sources simultaneously and processing 5 batches in parallel reduced pipeline time from 8 minutes to 2 minutes.",
+        "The orchestrator enables parallel batch processing within stages. Extracting from 3 sources simultaneously and processing 5 batches in parallel takes this invented pipeline from 8 minutes to 2 minutes.",
       linkedComponents: ["pipeline-orchestrator", "extract-agent", "checkpoint-state"],
     },
   ],

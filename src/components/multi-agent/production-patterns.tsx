@@ -30,7 +30,7 @@ const scalingPatterns = [
       "Agents return to the pool after completing their task",
       "Pool size auto-scales based on queue depth and latency metrics",
     ],
-    benefit: "Eliminates cold-start latency. Agents are ready to work immediately, reducing per-task overhead from seconds to milliseconds.",
+    benefit: "Eliminates cold-start latency. Agents are ready to work immediately, so tasks skip the setup step.",
   },
   {
     name: "Tiered Model Selection",
@@ -45,7 +45,7 @@ const scalingPatterns = [
       "High-complexity tasks get the strongest model (Claude Opus, GPT-4.5)",
       "The orchestrator itself can use a mid-tier model for routing decisions",
     ],
-    benefit: "Reduce costs by 60-80% without quality degradation. Most subtasks in a pipeline don't need the strongest model.",
+    benefit: "Cheaper models handle the subtasks that don't need the strongest one. How much you save depends on the mix, so compare quality and cost per tier on your own tasks.",
   },
 ];
 

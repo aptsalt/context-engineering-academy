@@ -81,7 +81,7 @@ export const multiAgentChapters: MultiAgentChapter[] = [
     id: "best-practices",
     number: 11,
     title: "Best Practices Checklist",
-    subtitle: "Production-ready guidelines from leading AI teams",
+    subtitle: "Guidelines for running multi-agent systems",
     icon: "check",
   },
   {
@@ -97,28 +97,15 @@ export interface MultiAgentQuote {
   text: string;
   author: string;
   role: string;
+  url: string;
 }
 
 export const multiAgentQuotes: MultiAgentQuote[] = [
   {
-    text: "The future of AI is not a single model doing everything, but specialized agents collaborating — each with its own context, tools, and expertise.",
-    author: "Andrew Ng",
-    role: "Founder, DeepLearning.AI",
-  },
-  {
-    text: "Multi-agent systems let you decompose complex workflows into manageable pieces. Each agent gets a clean context window focused on what it does best.",
-    author: "Harrison Chase",
-    role: "CEO, LangChain",
-  },
-  {
-    text: "CrewAI is built on the belief that the most effective AI systems mirror how high-performing human teams operate — specialized roles, clear communication, shared goals.",
-    author: "Joao Moura",
-    role: "Creator, CrewAI",
-  },
-  {
-    text: "AutoGen enables next-gen LLM applications based on multi-agent conversations. Agents can be customized, can converse with each other, and can seamlessly allow human participation.",
-    author: "Chi Wang",
-    role: "Creator, AutoGen (Microsoft Research)",
+    text: "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats.",
+    author: "Anthropic",
+    role: "How we built our multi-agent research system",
+    url: "https://www.anthropic.com/engineering/multi-agent-research-system",
   },
 ];
 

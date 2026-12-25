@@ -105,6 +105,13 @@ export function ContextPlayground({ scenario }: ContextPlaygroundProps) {
 
   return (
     <div className="space-y-6">
+      <p className="text-xs text-muted-foreground border-l-2 border-border pl-3">
+        Scripted demo: every response, score and token count here was written by
+        hand for this lesson. No model is called and nothing is measured. Figures
+        in the scenarios are invented, including those attached to the names of
+        real companies, papers or analysts. Do not cite them.
+      </p>
+
       {/* Quick actions */}
       <div className="flex flex-wrap gap-2">
         <Button

@@ -194,7 +194,7 @@ export default function CoursePage() {
               <div className="pt-6 border-t border-border/30 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <p className="text-xs text-muted-foreground/60">
                   Sources: Anthropic, LangChain, Andrej Karpathy, Tobi Lutke,
-                  Gartner, arXiv, and the AI engineering community.
+                  arXiv, and the AI engineering community.
                 </p>
                 <p className="text-xs text-muted-foreground/40">
                   Built with Next.js, TypeScript & Tailwind CSS

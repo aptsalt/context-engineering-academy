@@ -74,7 +74,7 @@ const anomalyPatterns = [
     description:
       "A tool or model intermittently fails, triggering retry logic. Each retry makes a full LLM call, multiplying cost. A single user request can generate 10-20 LLM calls.",
     detection: "Track retry count per request. Alert when any request exceeds 3 retries.",
-    impact: "5-20x cost increase per affected request. Can exhaust rate limits, cascading to other users.",
+    impact: "Cost per affected request grows with every retry. Can exhaust rate limits, cascading to other users.",
   },
 ];
 
@@ -255,8 +255,11 @@ export function ProductionMonitoring() {
           </div>
           <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
             A fast burn (14.4x) means you will exhaust your monthly error budget
-            in about 1 hour if the rate continues. This pages immediately. A
-            slow burn (6x) gives you 5 hours, warranting a Slack alert.
+            in about 2 days if the rate continues (30 days / 14.4), and it has
+            already used 2% of it after 1 hour. This pages immediately. A 6x burn
+            gives you 5 days (30 / 6). The 14.4x and 6x thresholds come from the
+            Google SRE Workbook, which pages on both; sending the slower one to
+            Slack is a choice made here (sre.google/workbook/alerting-on-slos).
           </p>
         </CardContent>
       </Card>

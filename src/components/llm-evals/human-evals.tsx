@@ -226,7 +226,7 @@ export function HumanEvals() {
               <ul className="space-y-2 text-xs text-muted-foreground">
                 <li className="flex items-start gap-2">
                   <span className="text-green-600">+</span>
-                  Cheap ($0.10-$1 per annotation)
+                  Cheaper per annotation
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-600">+</span>
@@ -265,7 +265,7 @@ export function HumanEvals() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-600">-</span>
-                  Expensive ($50-$200/hr)
+                  Expensive per hour
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-600">-</span>

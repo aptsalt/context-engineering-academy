@@ -71,10 +71,6 @@ export function AgentOutput({ response, customerMessage, inputLabel = "Customer"
         </Badge>
       </div>
 
-      <p className="text-xs text-muted-foreground">
-        Scripted demo: each response and score was written by hand for this lesson. No model is called and nothing is measured. Names and figures in the scenarios are fictional.
-      </p>
-
       {/* Chat bubbles */}
       <div className="space-y-3">
         {/* Customer message */}

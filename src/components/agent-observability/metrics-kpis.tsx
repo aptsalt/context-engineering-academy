@@ -248,7 +248,7 @@ export function MetricsKpis() {
       <Card className="bg-card/50 border-primary/20">
         <CardContent className="pt-6">
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4">
-            Typical Agent Latency Budget (3-second target)
+            Example Agent Latency Budget (illustrative, 3-second target)
           </p>
           <div className="space-y-2">
             {[
@@ -277,9 +277,9 @@ export function MetricsKpis() {
             ))}
           </div>
           <p className="text-xs text-muted-foreground mt-4">
-            LLM generation dominates at 60% of total latency. Optimize the
-            prompt/context size first — a 50% reduction in input tokens can
-            reduce LLM latency by 30-40%.
+            In this made-up split, LLM generation is 60% of the total, so it is
+            the first place to look. Replace these numbers with your own spans
+            before deciding what to optimize.
           </p>
         </CardContent>
       </Card>

@@ -87,7 +87,7 @@ export function ScoreGauge({ score, label }: ScoreGaugeProps) {
       </div>
       <div className="space-y-1">
         <p className={`text-sm font-semibold ${colors.text}`}>
-          {getScoreLabel(animatedScore)}
+          Scripted score: {getScoreLabel(animatedScore)}
         </p>
         <p className="text-xs text-muted-foreground">{label}</p>
       </div>

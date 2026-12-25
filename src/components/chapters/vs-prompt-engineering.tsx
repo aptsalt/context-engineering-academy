@@ -122,11 +122,10 @@ export function VsPromptEngineering() {
         <p className="text-sm font-semibold text-primary mb-2">Not a Replacement — an Evolution</p>
         <p className="text-foreground/90 leading-relaxed text-sm">
           Some argue prompt engineering is now <em>more important than ever</em>{" "}
-          — &ldquo;it is so important that it is now being rebranded as context
-          engineering.&rdquo; Context engineering doesn&apos;t replace prompt
+          because it is now one part of context engineering. Context engineering doesn&apos;t replace prompt
           engineering; it encompasses it as one component of a larger system.
-          Your system prompt still matters — but it&apos;s now 10% of the picture,
-          not 100%.
+          Your system prompt still matters — but it&apos;s one part of the picture,
+          not all of it.
         </p>
       </div>
     </div>

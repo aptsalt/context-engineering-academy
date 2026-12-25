@@ -97,23 +97,15 @@ export interface Quote {
   text: string;
   author: string;
   role: string;
+  url: string;
 }
 
 export const quotes: Quote[] = [
   {
-    text: "MCP is an open protocol that standardizes how applications provide context to LLMs. Think of MCP like a USB-C port for AI applications.",
-    author: "David Soria Parra",
-    role: "Creator of MCP, Anthropic",
-  },
-  {
-    text: "By giving Claude access to tools, you can extend its capabilities far beyond text generation. Tools let Claude interact with external systems, fetch real-time data, and take actions in the world.",
-    author: "Anthropic",
-    role: "Tool Use Documentation",
-  },
-  {
-    text: "The quality of your tools defines the ceiling of your agent's capabilities. A model can reason perfectly and still fail if its tools are poorly designed.",
-    author: "Alex Albert",
-    role: "Prompt Engineering Lead, Anthropic",
+    text: "Think of MCP like a USB-C port for AI applications. Just as USB-C provides a standardized way to connect electronic devices, MCP provides a standardized way to connect AI applications to external systems.",
+    author: "Model Context Protocol",
+    role: "Official introduction",
+    url: "https://modelcontextprotocol.io/docs/getting-started/intro",
   },
 ];
 

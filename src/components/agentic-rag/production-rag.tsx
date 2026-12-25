@@ -8,7 +8,7 @@ const scalingStrategies = [
     color: "text-green-600",
     border: "border-green-500/20",
     description:
-      "Cache answers for semantically similar queries. Common questions get asked hundreds of times daily in production — semantic caching catches paraphrases that exact-match caching misses.",
+      "Cache answers for semantically similar queries. Common questions are often asked repeatedly — semantic caching catches paraphrases that exact-match caching misses.",
     howItWorks: [
       "Embed the incoming query",
       "Search the cache index for queries with similarity > 0.95",
@@ -16,7 +16,7 @@ const scalingStrategies = [
       "On cache miss, run the full RAG pipeline",
       "Store the query embedding, answer, and sources in the cache with a TTL",
     ],
-    impact: "60-80% cost reduction in production. Reduces average latency from 2-5s to <100ms for cache hits.",
+    impact: "A cache hit skips retrieval and generation, so the saving is roughly your hit rate times the cost of a full run. Measure the hit rate on your own traffic.",
     consideration: "Set appropriate TTL (1-24 hours). Invalidate cache when source documents change. Monitor cache hit rate.",
   },
   {
@@ -33,7 +33,7 @@ const scalingStrategies = [
       "Re-chunk, re-embed, and upsert only the changed documents",
       "Handle deletions by removing vectors for deleted source documents",
     ],
-    impact: "Index updates go from hours (full re-index) to minutes (incremental). Source freshness improves from daily to near real-time.",
+    impact: "Update cost scales with the number of changed documents instead of the size of the corpus, so the index can be refreshed more often.",
     consideration: "Maintain a document-to-vector mapping for deletion. Use content hashing, not timestamps, to detect changes.",
   },
   {
@@ -44,12 +44,12 @@ const scalingStrategies = [
     description:
       "Use multiple retrieval tiers: a fast, approximate first pass (HNSW) followed by an exact re-scoring pass. For extremely large indices, add a pre-filter stage using metadata.",
     howItWorks: [
-      "Tier 1: Metadata pre-filter (namespace, date range, document type) — milliseconds",
-      "Tier 2: ANN search (HNSW) on filtered subset — 10-50ms for millions of vectors",
-      "Tier 3: Cross-encoder reranking on top-20 results — 50-200ms",
-      "Tier 4: Contextual compression to extract relevant sentences — 100-500ms",
+      "Tier 1: Metadata pre-filter (namespace, date range, document type)",
+      "Tier 2: ANN search (HNSW) on filtered subset",
+      "Tier 3: Cross-encoder reranking on top-20 results",
+      "Tier 4: Contextual compression to extract relevant sentences",
     ],
-    impact: "Handles 100M+ vector indices with sub-second latency. Each tier narrows the search space for the next.",
+    impact: "Expensive steps only run on a short candidate list. Each tier narrows the search space for the next.",
     consideration: "Profile each tier's latency. Set timeouts. Use async/parallel where possible. The reranking tier is usually the bottleneck.",
   },
 ];
@@ -101,27 +101,27 @@ const operationalMetrics = [
 const costOptimization = [
   {
     strategy: "Reduce embedding dimensions",
-    saving: "50-92% storage",
-    description: "Use Matryoshka embeddings to reduce from 3072d to 1024d or 256d with minimal quality loss. Measure before committing.",
+    saving: "Storage: 67% at 1024d, 92% at 256d",
+    description: "Use Matryoshka embeddings to reduce from 3072d to 1024d or 256d. The storage saving is arithmetic (1 - 1024/3072 and 1 - 256/3072); the quality loss is not, so measure it on your own queries.",
   },
   {
     strategy: "Semantic caching",
-    saving: "60-80% LLM cost",
-    description: "Cache answers for similar queries. The highest-ROI optimization for production RAG systems with repeated query patterns.",
+    saving: "Scales with cache hit rate",
+    description: "Cache answers for similar queries. Worth trying first when many queries repeat; little help when they do not.",
   },
   {
     strategy: "Batch embedding",
-    saving: "30-50% embedding cost",
-    description: "Batch chunks during indexing instead of embedding one at a time. Most APIs offer batch discounts or higher throughput.",
+    saving: "50% on OpenAI's Batch API",
+    description: "Batch chunks during indexing instead of embedding one at a time. OpenAI lists a 50% discount for asynchronous batch jobs (developers.openai.com/api/docs/guides/batch); other providers differ.",
   },
   {
     strategy: "Tiered models",
-    saving: "40-70% LLM cost",
+    saving: "Depends on traffic mix",
     description: "Use a small, fast model (GPT-4o-mini, Claude Haiku) for simple queries and route complex queries to larger models.",
   },
   {
     strategy: "Contextual compression",
-    saving: "30-60% token cost",
+    saving: "Fewer input tokens",
     description: "Extract only relevant sentences from retrieved chunks before sending to the LLM. Reduces input tokens significantly.",
   },
 ];
@@ -295,7 +295,7 @@ export function ProductionRag() {
       <div className="bg-gradient-to-r from-primary/5 to-transparent border-l-4 border-primary p-6 rounded-r-lg">
         <p className="text-sm font-semibold text-primary mb-2">Key Insight</p>
         <p className="text-foreground/90 leading-relaxed">
-          The three highest-ROI production investments are:{" "}
+          Three good first production investments are:{" "}
           <strong>(1) semantic caching</strong> — reduces cost and latency for
           repeated queries, <strong>(2) incremental indexing</strong> — keeps
           your knowledge base fresh, and{" "}

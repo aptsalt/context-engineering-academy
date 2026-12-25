@@ -90,23 +90,21 @@ export interface Quote {
   text: string;
   author: string;
   role: string;
+  url: string;
 }
 
 export const quotes: Quote[] = [
   {
-    text: "I really like the term 'context engineering' over prompt engineering. It describes the core skill better: the art of providing all the context for the task to be plausibly solvable by the LLM.",
+    text: "It describes the core skill better: the art of providing all the context for the task to be plausibly solvable by the LLM.",
     author: "Tobi Lütke",
-    role: "CEO, Shopify",
+    role: "CEO, Shopify (quoted by Simon Willison, June 2025)",
+    url: "https://simonwillison.net/2025/jun/27/context-engineering/",
   },
   {
     text: "Context engineering is the delicate art and science of filling the context window with just the right information for the next step.",
     author: "Andrej Karpathy",
-    role: "AI Researcher, ex-Tesla/OpenAI",
-  },
-  {
-    text: "Context engineering is in, and prompt engineering is out. AI leaders must prioritize context over prompts.",
-    author: "Gartner",
-    role: "July 2025",
+    role: "Quoted by Simon Willison, June 2025",
+    url: "https://simonwillison.net/2025/jun/27/context-engineering/",
   },
 ];
 

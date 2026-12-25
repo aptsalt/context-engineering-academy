@@ -264,8 +264,8 @@ export function TaskDecomposition() {
       <div className="bg-gradient-to-r from-primary/5 to-transparent border-l-4 border-primary p-6 rounded-r-lg">
         <p className="text-sm font-semibold text-primary mb-2">Key Insight</p>
         <p className="text-foreground/90 leading-relaxed">
-          The ideal subtask size is one that fills 30-50% of an agent&apos;s
-          context window. Too small and you waste tokens on coordination
+          As a rule of thumb, aim for subtasks that fill well under half of an
+          agent&apos;s context window. Too small and you waste tokens on coordination
           overhead. Too large and the agent&apos;s context gets polluted with
           mixed concerns. When in doubt, err on the side of fewer, larger
           subtasks — you can always split further if quality degrades.

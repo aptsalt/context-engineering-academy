@@ -1,3 +1,4 @@
+import { QuoteCards } from "@/components/quote-cards";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { multiAgentQuotes } from "@/lib/multi-agent-data";
@@ -73,7 +74,7 @@ const costBenefitRows = [
     factor: "Token Cost",
     singleAgent: "Lower total tokens",
     multiAgent: "Higher total, but each call is more focused",
-    verdict: "Multi-agent usually costs more",
+    verdict: "Multi-agent usually costs more (Anthropic: about 15x the tokens of a chat, against about 4x for a single agent)",
   },
   {
     factor: "Quality (complex tasks)",
@@ -108,21 +109,7 @@ export function WhenMultiAgent() {
       </div>
 
       {/* Quotes */}
-      <div className="grid gap-4 md:grid-cols-2">
-        {multiAgentQuotes.slice(0, 2).map((quote) => (
-          <Card key={quote.author} className="bg-card/50">
-            <CardContent className="pt-6">
-              <blockquote className="text-sm text-foreground/90 leading-relaxed italic mb-4">
-                &ldquo;{quote.text}&rdquo;
-              </blockquote>
-              <div>
-                <p className="text-sm font-semibold">{quote.author}</p>
-                <p className="text-xs text-muted-foreground">{quote.role}</p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <QuoteCards quotes={multiAgentQuotes} />
 
       {/* Single Agent Limits */}
       <div>

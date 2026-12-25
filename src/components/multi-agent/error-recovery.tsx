@@ -5,7 +5,7 @@ const failureModes = [
   {
     mode: "Agent Output Failure",
     description: "Agent produces malformed, incomplete, or hallucinated output that doesn't match the expected schema.",
-    frequency: "Common (5-15% of calls)",
+    frequency: "Common",
     impact: "Downstream agents receive garbage input, producing cascading failures.",
   },
   {
@@ -167,7 +167,9 @@ export function ErrorRecovery() {
           <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
             Pipeline success rate = (individual agent success rate) ^ (number of
             agents). This is why error handling isn&apos;t optional in multi-agent
-            systems — it&apos;s the difference between a 59% and 99% success rate.
+            systems. With one independent retry, each 90% step becomes 99% (1 - 0.1^2)
+            and the 5-agent pipeline 95% (0.99^5). Real failures are often correlated,
+            so treat this as an upper bound.
           </p>
         </CardContent>
       </Card>

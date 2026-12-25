@@ -73,7 +73,7 @@ const frameworks = [
       "Optimized for your specific use case",
     ],
     bestFor: "Teams with unique eval requirements, heavy compliance needs, or existing internal tooling. Best when you need full control and can invest engineering time.",
-    pricing: "Engineering time. Typically 2-4 weeks for a basic framework.",
+    pricing: "Engineering time to build and maintain.",
   },
 ];
 

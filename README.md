@@ -132,15 +132,15 @@ src/
     └── scenarios/                    # Scenario data (5 context scenarios, 3 for each other academy)
 ```
 
-### Content Layer (Enterprise-Ready)
+### Content Layer
 
-All module content lives in TypeScript data files under `src/lib/`. The content layer is already decoupled from the UI components — enterprise contextualization replaces these data files with domain-specific content while keeping the same UI.
+Most code examples, anti-patterns, checklists and scenarios live in TypeScript data files under `src/lib/`. Lesson components read from these files, so the examples can be swapped for domain-specific ones while keeping the same UI. Generating them from a codebase is the unbuilt enterprise idea above; some lesson text still lives in the components.
 
 ```typescript
 // Generic (open source)
 { title: "RAG Context Selection", bad: { code: "// Dump everything..." } }
 
-// Enterprise (auto-generated from your codebase)
+// Enterprise idea (not built)
 { title: "RAG for Acme's Knowledge Base", bad: { code: "// How Acme's bot retrieves..." } }
 ```
 

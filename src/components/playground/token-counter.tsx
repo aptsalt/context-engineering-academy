@@ -19,7 +19,7 @@ export function TokenCounter({ components, enabledComponents }: TokenCounterProp
     <div className="space-y-3 rounded-lg border border-border/50 bg-card/30 p-4">
       <div className="flex items-center justify-between">
         <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-          Token Usage
+          Token Usage (estimates)
         </p>
         <div className="flex items-baseline gap-1">
           <span className="text-sm font-bold font-mono">

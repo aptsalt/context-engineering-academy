@@ -104,28 +104,15 @@ export interface Quote {
   text: string;
   author: string;
   role: string;
+  url: string;
 }
 
 export const quotes: Quote[] = [
   {
-    text: "Evals are the most underinvested part of the AI stack. If you don't have evals, you don't have a product — you have a demo.",
+    text: "I’ve found that unsuccessful products almost always share a common root cause: a failure to create robust evaluation systems.",
     author: "Hamel Husain",
-    role: "AI Engineering Consultant",
-  },
-  {
-    text: "The best teams I've seen treat evals as a first-class artifact. They write the eval before writing the prompt, the same way TDD works for software.",
-    author: "Eugene Yan",
-    role: "Senior Applied Scientist, Amazon",
-  },
-  {
-    text: "Without evals, every prompt change is a leap of faith. With evals, it's an experiment with measurable outcomes.",
-    author: "Jason Wei",
-    role: "Research Scientist, OpenAI",
-  },
-  {
-    text: "If you can't measure it, you can't improve it. The teams that ship the most reliable LLM products are the ones with the strongest eval suites.",
-    author: "Simon Willison",
-    role: "Creator of Datasette, AI Blogger",
+    role: "Your AI Product Needs Evals",
+    url: "https://hamel.dev/blog/posts/evals/",
   },
 ];
 
@@ -559,7 +546,7 @@ async function judgeResponse(response: string): Promise<number> {
   // - Scores drift between runs
 }`,
       explanation:
-        "Research shows uncalibrated judges have positional bias (favoring the first option), verbosity bias (longer responses score higher), and self-preference bias. Without a rubric and calibration examples, scores are unreliable and inconsistent.",
+        "LLM judges show position, verbosity and self-enhancement biases (Zheng et al., arXiv 2306.05685). Without a rubric and calibration examples, scores are unreliable and inconsistent.",
     },
     good: {
       label: "Calibrated multi-model judge",

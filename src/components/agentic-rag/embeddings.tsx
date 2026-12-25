@@ -5,9 +5,9 @@ const embeddingModels = [
   {
     name: "OpenAI text-embedding-3-large",
     dimensions: "3072 (configurable)",
-    strengths: "Best general-purpose model. Matryoshka support allows dimension reduction without re-embedding.",
+    strengths: "Strong general-purpose model. Matryoshka support allows dimension reduction without re-embedding.",
     weaknesses: "Proprietary, requires API calls, cost scales with volume.",
-    cost: "~$0.13 per 1M tokens",
+    cost: "$0.13 per 1M tokens at launch (OpenAI, Jan 2024)",
     color: "text-green-600",
     border: "border-green-500/20",
   },
@@ -15,8 +15,8 @@ const embeddingModels = [
     name: "Cohere embed-v3",
     dimensions: "1024",
     strengths: "Strong multilingual support. Built-in input types (search_document, search_query) improve retrieval.",
-    weaknesses: "Proprietary. Slightly behind OpenAI on English-only benchmarks.",
-    cost: "~$0.10 per 1M tokens",
+    weaknesses: "Proprietary, requires API calls.",
+    cost: "Paid API, see Cohere pricing",
     color: "text-blue-600",
     border: "border-blue-500/20",
   },
@@ -34,7 +34,7 @@ const embeddingModels = [
     dimensions: "1024 (configurable)",
     strengths: "Supports 8K token input. Task-specific adapters for retrieval, classification, separation.",
     weaknesses: "Newer model, less battle-tested in production. Requires API or self-hosting.",
-    cost: "~$0.02 per 1M tokens",
+    cost: "Paid API or self-hosted, see Jina pricing",
     color: "text-purple-600",
     border: "border-purple-500/20",
   },
@@ -193,12 +193,15 @@ export function Embeddings() {
 const fullEmbedding = await embed(text); // 3072 dimensions
 const reduced = fullEmbedding.slice(0, 1024); // Use first 1024
 
-// Quality vs. cost tradeoff:
-// 3072d → best quality, highest storage cost
-// 1536d → ~99% quality, 50% storage savings
-// 1024d → ~97% quality, 66% storage savings
-//  256d → ~90% quality, 92% storage savings`}</div>
+// Storage saved against 3072d (arithmetic, not a benchmark):
+// 1536d → 50%
+// 1024d → 67%
+//  256d → 92%
+// Truncated vectors must be re-normalised before cosine search.`}</div>
           <p className="text-xs text-muted-foreground mt-3">
+            Quality loss depends on your data. As one published reference point, OpenAI reports that
+            text-embedding-3-large shortened to 256 dimensions still beats the older 1536-dimension
+            ada-002 on MTEB (openai.com/index/new-embedding-models-and-api-updates).
             Start with full dimensions, measure quality, then reduce until you find the smallest
             dimension that meets your accuracy requirements.
           </p>

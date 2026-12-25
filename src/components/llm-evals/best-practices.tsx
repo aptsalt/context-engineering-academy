@@ -60,11 +60,10 @@ export function BestPractices() {
             Evals are not a testing step at the end — they are the{" "}
             <strong>foundation of the entire development workflow</strong>.
             Write the eval first, measure the baseline, iterate with data,
-            and deploy with confidence. The teams that invest the most in their
-            eval infrastructure ship the most reliable AI products.
+            and deploy with confidence.
           </p>
           <p className="text-xs text-muted-foreground mt-3">
-            — Hamel Husain, &ldquo;Your AI Product Needs Evals&rdquo;
+            Further reading: Hamel Husain, &ldquo;Your AI Product Needs Evals&rdquo; (hamel.dev/blog/posts/evals)
           </p>
         </CardContent>
       </Card>

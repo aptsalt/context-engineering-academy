@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/code-block";
 
 const costBreakdown = [
   { name: "LLM Input Tokens", pct: 35, color: "bg-blue-500", detail: "System prompt + conversation history + RAG docs + tool definitions" },
-  { name: "LLM Output Tokens", pct: 25, color: "bg-green-500", detail: "Model responses + reasoning tokens (3-5x input cost per token)" },
+  { name: "LLM Output Tokens", pct: 25, color: "bg-green-500", detail: "Model responses + reasoning tokens (4-5x input cost per token in the table below)" },
   { name: "Retries & Fallbacks", pct: 15, color: "bg-red-500", detail: "Failed requests that still consume tokens before failing" },
   { name: "Embedding Generation", pct: 10, color: "bg-purple-500", detail: "Query and document embeddings for RAG retrieval" },
   { name: "Tool API Calls", pct: 10, color: "bg-yellow-500", detail: "Third-party APIs called by agent tools (search, DB, etc.)" },
@@ -14,9 +14,8 @@ const costBreakdown = [
 const modelPricing = [
   { model: "GPT-4o", input: "$2.50", output: "$10.00", use: "Complex reasoning, coding" },
   { model: "GPT-4o-mini", input: "$0.15", output: "$0.60", use: "Simple tasks, classification" },
-  { model: "Claude Sonnet 4", input: "$3.00", output: "$15.00", use: "Complex analysis, coding" },
-  { model: "Claude Haiku 3.5", input: "$0.80", output: "$4.00", use: "Quick tasks, routing" },
-  { model: "Gemini 2.0 Flash", input: "$0.10", output: "$0.40", use: "High-volume, simple" },
+  { model: "Claude Sonnet 4.6", input: "$3.00", output: "$15.00", use: "Complex analysis, coding" },
+  { model: "Claude Haiku 4.5", input: "$1.00", output: "$5.00", use: "Quick tasks, routing" },
 ];
 
 const optimizationStrategies = [
@@ -29,7 +28,7 @@ const optimizationStrategies = [
       "Not every request needs GPT-4o. Route simple queries (FAQ, classification, extraction) to cheaper models and reserve expensive models for complex reasoning. Use a lightweight classifier to determine complexity.",
     implementation: [
       "Build a complexity classifier (can be rule-based or a cheap LLM call)",
-      "Route simple queries to GPT-4o-mini or Haiku ($0.15-0.80/MTok vs $2.50-3.00/MTok)",
+      "Route simple queries to GPT-4o-mini or Haiku ($0.15-1.00/MTok input vs $2.50-3.00/MTok)",
       "Route complex queries to GPT-4o or Claude Sonnet",
       "Track quality metrics per route to ensure cheap models aren't degrading output",
     ],
@@ -44,7 +43,7 @@ const optimizationStrategies = [
     implementation: [
       "Structure prompts with static prefix (system prompt, tools) and dynamic suffix (user input)",
       "Check how your provider enables caching (Anthropic uses cache_control markers; OpenAI caches long prefixes automatically)",
-      "Monitor cache hit rate — should be > 80% for repetitive workloads",
+      "Monitor cache hit rate — it should be high for repetitive workloads",
       "Keep the static prefix stable — changing it invalidates the cache",
     ],
   },
@@ -82,7 +81,7 @@ const optimizationStrategies = [
     color: "text-purple-600",
     border: "border-purple-500/20",
     description:
-      "Output tokens cost 3-5x more than input tokens for most models. Instruct the model to be concise, use max_tokens limits, and avoid unnecessary reasoning in the response.",
+      "Output tokens cost 4-5x as much as input tokens for the models in the table above. Instruct the model to be concise, use max_tokens limits, and avoid unnecessary reasoning in the response.",
     implementation: [
       "Set max_tokens to a reasonable limit for each use case",
       "Include 'be concise' instructions in the system prompt",
@@ -284,10 +283,12 @@ export function CostTracking() {
             </table>
           </div>
           <p className="text-xs text-muted-foreground mt-3">
-            Output tokens cost 3-5x more than input tokens. A 1,000-token
+            Output tokens cost 4-5x as much as input tokens here. A 1,000-token
             response from GPT-4o costs $0.01 — but that&apos;s $10K/month at
-            1M requests. Prices are an example
-            snapshot and may be out of date; check provider sites.
+            1M requests. List prices checked on
+            25 December 2026 against developers.openai.com/api/docs/models and
+            platform.claude.com/docs/en/about-claude/pricing. They are examples,
+            not a recommendation; newer models may be cheaper.
           </p>
         </CardContent>
       </Card>

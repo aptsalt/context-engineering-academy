@@ -220,7 +220,7 @@ export default function Home() {
               </p>
               <p className="text-xs text-muted-foreground">
                 Sources: Anthropic, LangChain, Andrej Karpathy, Tobi Lutke,
-                Gartner, arXiv, and the AI engineering community.
+                arXiv, and the AI engineering community.
               </p>
             </div>
             <p className="text-xs text-muted-foreground/60">

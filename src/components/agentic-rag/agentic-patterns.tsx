@@ -7,7 +7,7 @@ const agenticPatterns = [
     badge: "Foundation",
     color: "text-green-600",
     border: "border-green-500/20",
-    paper: "Asai et al., 2023",
+    paper: "Asai et al., 2023, arXiv 2310.11511",
     description:
       "Self-RAG trains the model to emit special reflection tokens that control the retrieval-generation loop. The model decides IF it needs retrieval, evaluates document relevance, generates with grounding, and self-assesses whether the answer is supported by the sources.",
     howItWorks: [
@@ -17,7 +17,7 @@ const agenticPatterns = [
       "A [SUPPORTED] or [NOT_SUPPORTED] self-assessment token verifies grounding",
       "If not supported, the pipeline retries with refined retrieval",
     ],
-    keyBenefit: "30-50% reduction in hallucination compared to naive RAG. The model learns when NOT to retrieve, avoiding unnecessary latency.",
+    keyBenefit: "The authors report gains in factuality and citation accuracy on long-form generation (arXiv 2310.11511). The model learns when NOT to retrieve, avoiding unnecessary latency.",
     tradeoff: "Requires fine-tuning the model to emit reflection tokens, or prompt engineering to simulate them. Adds 2-3 LLM calls per query.",
   },
   {
@@ -25,7 +25,7 @@ const agenticPatterns = [
     badge: "Reliability",
     color: "text-blue-600",
     border: "border-blue-500/20",
-    paper: "Yan et al., 2024",
+    paper: "Yan et al., 2024, arXiv 2401.15884",
     description:
       "CRAG adds a lightweight retrieval evaluator between the retrieval and generation stages. It scores document relevance and triggers one of three actions: use the documents (correct), refine the knowledge (ambiguous), or fall back to web search (incorrect).",
     howItWorks: [
@@ -43,7 +43,7 @@ const agenticPatterns = [
     badge: "Dynamic",
     color: "text-purple-600",
     border: "border-purple-500/20",
-    paper: "Jeong et al., 2024",
+    paper: "Jeong et al., 2024, arXiv 2403.14403",
     description:
       "Adaptive RAG classifies incoming queries by complexity and routes them to different retrieval strategies. Simple factual questions skip retrieval entirely, moderate questions use single-step RAG, and complex questions trigger multi-step agentic retrieval.",
     howItWorks: [
@@ -53,7 +53,7 @@ const agenticPatterns = [
       "Complex queries trigger iterative multi-step retrieval with query decomposition",
       "The system dynamically allocates compute based on query difficulty",
     ],
-    keyBenefit: "Reduces average latency by 40-60% by avoiding unnecessary retrieval for simple questions. Allocates more compute to questions that need it.",
+    keyBenefit: "Avoids unnecessary retrieval for simple questions; the authors report better overall efficiency and accuracy than their baselines (arXiv 2403.14403). Allocates more compute to questions that need it.",
     tradeoff: "Requires training or prompt-engineering a reliable query classifier. Misclassification can send complex queries down the simple path.",
   },
   {

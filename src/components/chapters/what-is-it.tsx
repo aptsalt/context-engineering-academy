@@ -1,3 +1,4 @@
+import { QuoteCards } from "@/components/quote-cards";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { quotes } from "@/lib/data";
@@ -26,10 +27,8 @@ export function WhatIsIt() {
           <Badge className="mb-3">Origin Story</Badge>
           <p className="text-sm text-muted-foreground leading-relaxed">
             The term was popularized by <strong>Tobi Lütke</strong> (CEO of
-            Shopify) in a tweet on June 19, 2025. <strong>Andrej Karpathy</strong>{" "}
-            enthusiastically endorsed it, and by July 2025, <strong>Gartner</strong>{" "}
-            declared &ldquo;context engineering is in, prompt engineering is
-            out.&rdquo; While the underlying techniques existed before, the term
+            Shopify) in a post in June 2025. <strong>Andrej Karpathy</strong>{" "}
+            endorsed it. While the underlying techniques existed before, the term
             gave the community a clear framework for thinking about the biggest
             challenge in building reliable AI agents.
           </p>
@@ -40,8 +39,8 @@ export function WhatIsIt() {
       <div className="bg-gradient-to-r from-primary/5 to-transparent border-l-4 border-primary p-6 rounded-r-lg">
         <p className="text-sm font-semibold text-primary mb-2">Key Insight</p>
         <p className="text-foreground/90 leading-relaxed">
-          When agentic LLM systems fail, it is <strong>almost never</strong>{" "}
-          because the model is incapable. It&apos;s because the model wasn&apos;t given
+          When agentic LLM systems fail, the cause is <strong>often not</strong>{" "}
+          the model itself: it wasn&apos;t given
           the context required to make a good decision. Missing facts, poor
           formatting, wrong tools — these are <em>context failures</em>, not
           model failures.
@@ -49,21 +48,7 @@ export function WhatIsIt() {
       </div>
 
       {/* Quotes */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {quotes.map((quote) => (
-          <Card key={quote.author} className="bg-card/50">
-            <CardContent className="pt-6">
-              <blockquote className="text-sm text-foreground/90 leading-relaxed italic mb-4">
-                &ldquo;{quote.text}&rdquo;
-              </blockquote>
-              <div>
-                <p className="text-sm font-semibold">{quote.author}</p>
-                <p className="text-xs text-muted-foreground">{quote.role}</p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <QuoteCards quotes={quotes} />
     </div>
   );
 }

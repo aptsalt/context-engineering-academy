@@ -288,7 +288,7 @@ export function AutomatedEvals() {
               },
               {
                 bias: "Position Bias",
-                description: "In A/B comparisons, judges consistently prefer whichever option is presented first. This can skew comparative evaluations by 15-20%.",
+                description: "In A/B comparisons, judges can favour an option because of where it appears rather than what it says (Zheng et al., arXiv 2306.05685).",
                 mitigation: "Randomize option ordering. Run each comparison twice with swapped positions. Average the results.",
               },
               {

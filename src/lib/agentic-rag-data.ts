@@ -104,23 +104,15 @@ export interface Quote {
   text: string;
   author: string;
   role: string;
+  url: string;
 }
 
 export const ragQuotes: Quote[] = [
   {
-    text: "RAG is not just a technique — it's a paradigm shift. Instead of cramming knowledge into model weights, you give the model a library card.",
-    author: "Jerry Liu",
-    role: "Co-founder & CEO, LlamaIndex",
-  },
-  {
-    text: "The biggest mistake teams make with RAG is treating retrieval as a solved problem. Your RAG system is only as good as the retrieval step.",
-    author: "Harrison Chase",
-    role: "Co-founder & CEO, LangChain",
-  },
-  {
-    text: "Vector search alone is not enough. The future of RAG is hybrid search combined with learned reranking — that's where the real accuracy gains come from.",
-    author: "Bob van Luijt",
-    role: "Co-founder & CEO, Weaviate",
+    text: "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) — models which combine pre-trained parametric and non-parametric memory for language generation.",
+    author: "Lewis et al., 2020",
+    role: "The paper that named RAG, arXiv 2005.11401",
+    url: "https://arxiv.org/abs/2005.11401",
   },
 ];
 
@@ -204,7 +196,7 @@ Cite sources by number. If unsure, say so.\`,
   return response;
 }`,
       explanation:
-        "Structured RAG embeds the query, retrieves only the top-k most relevant chunks, filters by a similarity threshold, and instructs the model to cite sources. The paper reports better factuality and citation accuracy than the baselines it compares against (arXiv 2310.11511).",
+        "Structured RAG embeds the query, retrieves only the top-k most relevant chunks, filters by a similarity threshold, and instructs the model to cite sources. That makes answers easier to check and keeps token usage bounded.",
     },
   },
   {
@@ -774,7 +766,7 @@ export const ragBestPractices: BestPractice[] = [
       {
         title: "Tell the model when to say 'I don't know'",
         description:
-          "Explicitly instruct: 'If the provided sources don't contain enough information to answer, say so rather than guessing.' This simple instruction dramatically reduces hallucination.",
+          "Explicitly instruct: 'If the provided sources don't contain enough information to answer, say so rather than guessing.' Test it with questions your sources cannot answer.",
       },
       {
         title: "Separate retrieval evaluation from generation evaluation",

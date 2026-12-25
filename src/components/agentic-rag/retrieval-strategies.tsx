@@ -55,7 +55,7 @@ const rerankers = [
     name: "Cohere Rerank",
     type: "API",
     description: "Commercial cross-encoder reranker. Supports 100+ languages. Simple API: pass query + documents, get reranked scores.",
-    performance: "~25% precision improvement over vector search alone",
+    performance: "Usually improves ordering over vector search alone; measure on your own queries",
   },
   {
     name: "ColBERT (v2)",
@@ -73,7 +73,7 @@ const rerankers = [
     name: "FlashRank",
     type: "Open-source",
     description: "Ultra-lightweight reranker designed for low-latency applications. Under 100MB model size. Runs on CPU.",
-    performance: "Lower quality but <10ms latency. Good for real-time applications.",
+    performance: "Trades some quality for speed. Good for real-time applications.",
   },
 ];
 
@@ -88,9 +88,9 @@ const advancedTechniques = [
   {
     name: "Contextual Compression",
     description:
-      "After retrieval, extract only the relevant sentences from each chunk. A 500-token chunk might contain only 50 tokens of information relevant to the query.",
+      "After retrieval, extract only the relevant sentences from each chunk. Much of a chunk is often irrelevant to the query.",
     formula: "retrieve(topK=10) -> compress(each chunk) -> filter(empty results) -> return",
-    tip: "Use an LLM or extraction model to pull relevant sentences. Reduces context window usage by 60-80%.",
+    tip: "Use an LLM or extraction model to pull relevant sentences. Count tokens before and after to see what it saves you.",
   },
   {
     name: "Multi-Query Retrieval",

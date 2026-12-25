@@ -104,23 +104,15 @@ export interface Quote {
   text: string;
   author: string;
   role: string;
+  url: string;
 }
 
 export const quotes: Quote[] = [
   {
-    text: "Observability is not about collecting data. It's about being able to ask arbitrary questions about your system without deploying new code.",
-    author: "Charity Majors",
-    role: "CTO, Honeycomb",
-  },
-  {
-    text: "The hardest bugs in AI systems are the ones where the model confidently does the wrong thing. Without tracing, you'll never know why.",
-    author: "Harrison Chase",
-    role: "CEO, LangChain",
-  },
-  {
-    text: "If you can't see what your agent is doing at every step, you don't have a production system. You have a demo.",
-    author: "Jason Liu",
-    role: "Creator, Instructor (structured outputs)",
+    text: "Observability lets you understand a system from the outside by letting you ask questions about that system without knowing its inner workings.",
+    author: "OpenTelemetry",
+    role: "Observability primer",
+    url: "https://opentelemetry.io/docs/concepts/observability-primer/",
   },
 ];
 

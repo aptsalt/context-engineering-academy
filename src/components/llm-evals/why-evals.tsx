@@ -1,3 +1,4 @@
+import { QuoteCards } from "@/components/quote-cards";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { quotes } from "@/lib/llm-evals-data";
@@ -149,21 +150,7 @@ export function WhyEvals() {
       </Card>
 
       {/* Quotes */}
-      <div className="grid gap-4 md:grid-cols-3">
-        {quotes.map((quote) => (
-          <Card key={quote.author} className="bg-card/50">
-            <CardContent className="pt-6">
-              <blockquote className="text-sm text-foreground/90 leading-relaxed italic mb-4">
-                &ldquo;{quote.text}&rdquo;
-              </blockquote>
-              <div>
-                <p className="text-sm font-semibold">{quote.author}</p>
-                <p className="text-xs text-muted-foreground">{quote.role}</p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <QuoteCards quotes={quotes} />
     </div>
   );
 }

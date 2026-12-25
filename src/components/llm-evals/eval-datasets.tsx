@@ -19,7 +19,7 @@ const datasetSources = [
       "Use an LLM to generate test cases from seed examples, templates, or category descriptions. Good for coverage and edge cases, but requires human review.",
     pros: ["Scales to hundreds of cases quickly", "Good for edge case generation", "Covers categories systematically"],
     cons: ["Quality varies — needs human review", "Can miss real-world patterns", "May have blind spots matching the generator model"],
-    tip: "Generate in batches by category, then have a human review and filter. A 50% acceptance rate is typical and acceptable.",
+    tip: "Generate in batches by category, then have a human review and filter. Expect to reject many of them.",
   },
   {
     name: "Production Sampling",
@@ -232,7 +232,7 @@ export function EvalDatasets() {
         <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
           Use an LLM to generate test cases from seed examples. Specify categories and
           difficulty levels. Always have a human review generated cases before adding
-          them to the eval suite — a 50% acceptance rate is typical.
+          them to the eval suite — expect to reject many.
         </p>
       </div>
 

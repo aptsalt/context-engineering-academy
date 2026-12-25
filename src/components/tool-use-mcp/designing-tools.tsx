@@ -1,3 +1,4 @@
+import trimResults from "../../../measure/results.json";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -304,6 +305,30 @@ export function DesigningTools() {
         </CardContent>
       </Card>
 
+      {/* Measured example */}
+      <Card className="bg-card/50">
+        <CardContent className="pt-6 space-y-3">
+          <p className="text-sm font-semibold">Measured: trimming one tool result</p>
+          <p className="text-sm text-muted-foreground">
+            A synthetic list of 50 orders, serialised as compact JSON and counted
+            with the o200k_base tokenizer. Other models and data give other numbers.
+            Reproduce offline after installing: <code className="font-mono">npm run measure</code>{" "}
+            (code and data in <code className="font-mono">measure/</code>).
+          </p>
+          <ul className="space-y-1">
+            {trimResults.map((row) => (
+              <li key={row.label} className="text-sm">
+                <span className="font-mono">{row.tokens.toLocaleString("en-US")} tokens ({row.percentOfRaw}%)</span>
+                {" "}{row.label}
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground">
+            Fewer tokens is only half the question: check that the model can still answer from what is left.
+          </p>
+        </CardContent>
+      </Card>
+
       {/* Output Formatting */}
       <div className="bg-gradient-to-r from-primary/5 to-transparent border-l-4 border-primary p-6 rounded-r-lg">
         <p className="text-sm font-semibold text-primary mb-2">
@@ -313,8 +338,7 @@ export function DesigningTools() {
           Tool outputs go back into the context window. Every unnecessary field,
           every raw API dump, every untruncated list competes for the model&apos;s
           attention and eats your token budget. <strong>Return only what the
-          model needs to formulate its response</strong> — typically 10-20% of
-          the raw data. A well-designed tool output is the highest-leverage
+          model needs to formulate its response</strong>. A well-designed tool output is the highest-leverage
           context optimization you can make.
         </p>
       </div>

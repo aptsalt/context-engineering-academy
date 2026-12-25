@@ -632,7 +632,7 @@ export const antiPatterns: AntiPattern[] = [
       "No eval infrastructure in place. Teams treat LLM outputs like they treat UI changes — 'looks good to me' is the approval process.",
     symptom:
       "Prompt changes that 'seemed fine' cause subtle quality regressions in production. Users complain about outputs that used to work. No one can quantify if the system is getting better or worse over time.",
-    fix: "Build an eval suite before building features. Even 20 well-chosen test cases with simple assertions is 100x better than eyeballing. Automate these in CI so every PR gets checked.",
+    fix: "Build an eval suite before building features. Even 20 well-chosen test cases with simple assertions is far better than eyeballing. Automate these in CI so every PR gets checked.",
     severity: "critical",
   },
   {
@@ -680,7 +680,7 @@ export const antiPatterns: AntiPattern[] = [
       "Pressure to ship fast. Teams skip evals because they're seen as slow to build. The 'we'll add evals later' promise that never materializes.",
     symptom:
       "Every production incident is a surprise. No way to assess impact of model provider changes, prompt updates, or temperature adjustments. Users are the canary in the coal mine.",
-    fix: "Start with the simplest possible eval: 10 test cases, basic assertions, running in CI. Expand from there. Even a minimal eval suite catches 80% of obvious regressions.",
+    fix: "Start with the simplest possible eval: 10 test cases, basic assertions, running in CI. Expand from there. Even a minimal eval suite catches many obvious regressions.",
     severity: "critical",
   },
   {

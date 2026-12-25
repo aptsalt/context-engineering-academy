@@ -204,7 +204,7 @@ Cite sources by number. If unsure, say so.\`,
   return response;
 }`,
       explanation:
-        "Structured RAG embeds the query, retrieves only the top-k most relevant chunks, filters by a similarity threshold, and instructs the model to cite sources. This reduces hallucination and keeps token usage efficient.",
+        "Structured RAG embeds the query, retrieves only the top-k most relevant chunks, filters by a similarity threshold, and instructs the model to cite sources. The paper reports better factuality and citation accuracy than the baselines it compares against (arXiv 2310.11511).",
     },
   },
   {
@@ -398,7 +398,7 @@ must be traceable to the provided context. End with a
   return answer;
 }`,
       explanation:
-        "Self-RAG (Asai et al., 2023) adds reflection tokens: the model decides IF it needs retrieval, checks each document's relevance, generates with a grounding self-assessment, and retries if the answer isn't supported. This reduces hallucination by 30-50% compared to naive RAG.",
+        "Self-RAG (Asai et al., 2023) adds reflection tokens: the model decides IF it needs retrieval, checks each document's relevance, generates with a grounding self-assessment, and retries if the answer isn't supported. The paper reports better factuality and citation accuracy than the baselines it compares against (arXiv 2310.11511).",
     },
   },
   {
@@ -559,7 +559,7 @@ async function handleQuery(query: string) {
   return answer;
 }`,
       explanation:
-        "Without caching, every query — even identical ones — triggers the full embed-retrieve-generate pipeline. In production, common questions get asked hundreds of times daily, wasting compute and money on redundant work.",
+        "Without caching, every query — even identical ones — triggers the full embed-retrieve-generate pipeline. In production, common questions are often asked repeatedly, wasting compute and money on redundant work.",
     },
     good: {
       label: "Semantic cache with TTL",
@@ -719,7 +719,7 @@ export const ragBestPractices: BestPractice[] = [
       {
         title: "Always use overlap between chunks",
         description:
-          "10-20% overlap (e.g., 100 tokens for 500-token chunks) prevents information loss at chunk boundaries. This is the single highest-ROI chunking improvement.",
+          "10-20% overlap (e.g., 100 tokens for 500-token chunks) prevents information loss at chunk boundaries.",
       },
       {
         title: "Preserve metadata in every chunk",
@@ -739,12 +739,12 @@ export const ragBestPractices: BestPractice[] = [
       {
         title: "Use hybrid search (dense + sparse) by default",
         description:
-          "Hybrid search catches both semantic and keyword matches. Research consistently shows it outperforms either approach alone, especially for mixed query types.",
+          "Hybrid search catches both semantic and keyword matches. It often does better than either approach alone, especially for mixed query types.",
       },
       {
         title: "Always add a reranking step",
         description:
-          "First-stage retrieval (vector search) is fast but imprecise. A cross-encoder reranker (Cohere, ColBERT, BGE) re-scores results for the final top-k selection. This typically improves precision by 15-30%.",
+          "First-stage retrieval (vector search) is fast but imprecise. A cross-encoder reranker (Cohere, ColBERT, BGE) re-scores results for the final top-k selection. Measure the precision change on your own queries; it varies by corpus.",
       },
       {
         title: "Set minimum relevance thresholds",
@@ -789,7 +789,7 @@ export const ragBestPractices: BestPractice[] = [
       {
         title: "Implement semantic caching",
         description:
-          "Cache answers for semantically similar queries. In production, common questions get asked hundreds of times daily. Semantic caching can reduce RAG pipeline costs by 60-80%.",
+          "Cache answers for semantically similar queries. In production, common questions are often asked repeatedly. The saving depends on how often queries repeat, so measure your cache hit rate before counting on it.",
       },
       {
         title: "Build an incremental indexing pipeline",

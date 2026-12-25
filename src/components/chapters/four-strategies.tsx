@@ -60,7 +60,7 @@ const strategies = [
     realWorld:
       "Claude Code's auto-compact feature summarizes hundreds of conversation turns into a concise summary when nearing the context limit, preserving task-critical details while freeing space.",
     keyInsight:
-      "A focused 300-token context often outperforms an unfocused 113,000-token context. More is not better.",
+      "A short, focused context can do better than a very long unfocused one. More is not better.",
   },
   {
     number: 4,

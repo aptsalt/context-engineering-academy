@@ -664,7 +664,7 @@ export const multiAgentAntiPatterns: MultiAgentAntiPattern[] = [
     cause:
       "Too many small agents that each do trivial work. Synchronous coordination when async would suffice. The orchestrator makes an LLM call for every routing decision.",
     symptom:
-      "80% of token spend goes to orchestration, not task execution. Simple tasks take 30+ seconds due to sequential agent coordination. Cost per task is 5-10x higher than single-agent baseline with no quality improvement.",
+      "Illustration: most token spend goes to orchestration, not task execution. Simple tasks take 30+ seconds due to sequential agent coordination. Cost per task is several times higher than single-agent baseline with no quality improvement.",
     fix: "Measure orchestration overhead explicitly: track tokens spent on coordination vs actual work. Use deterministic routing (code, not LLM) when the routing logic is simple. Batch small tasks into a single agent call. Only use LLM-based orchestration when the routing decision genuinely requires intelligence.",
     severity: "high",
   },
@@ -704,7 +704,7 @@ export const multiAgentBestPractices: MultiAgentBestPractice[] = [
       {
         title: "Use the simplest orchestration pattern that works",
         description:
-          "Sequential pipelines cover 80% of use cases. Only add parallel execution, hierarchical coordination, or swarm patterns when the task genuinely requires them.",
+          "Sequential pipelines cover many use cases. Only add parallel execution, hierarchical coordination, or swarm patterns when the task genuinely requires them.",
       },
       {
         title: "Design for partial failure",

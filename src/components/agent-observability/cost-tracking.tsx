@@ -22,7 +22,7 @@ const modelPricing = [
 const optimizationStrategies = [
   {
     name: "Model Routing by Complexity",
-    impact: "40-70% cost reduction",
+    impact: "Savings depend on your traffic mix",
     color: "text-green-600",
     border: "border-green-500/20",
     description:
@@ -36,21 +36,21 @@ const optimizationStrategies = [
   },
   {
     name: "Prompt Caching",
-    impact: "50-90% reduction for repeated prefixes",
+    impact: "Discounts repeated prefixes (rate varies by provider)",
     color: "text-blue-600",
     border: "border-blue-500/20",
     description:
       "If your system prompt and tool definitions are identical across requests, prompt caching lets you pay for those tokens once instead of every request. Both Anthropic and OpenAI offer native prompt caching.",
     implementation: [
       "Structure prompts with static prefix (system prompt, tools) and dynamic suffix (user input)",
-      "Enable prompt caching on your LLM provider (automatic for Anthropic, explicit for OpenAI)",
+      "Check how your provider enables caching (Anthropic uses cache_control markers; OpenAI caches long prefixes automatically)",
       "Monitor cache hit rate — should be > 80% for repetitive workloads",
       "Keep the static prefix stable — changing it invalidates the cache",
     ],
   },
   {
     name: "Context Window Optimization",
-    impact: "20-50% cost reduction",
+    impact: "Fewer input tokens per request",
     color: "text-yellow-600",
     border: "border-yellow-500/20",
     description:
@@ -78,7 +78,7 @@ const optimizationStrategies = [
   },
   {
     name: "Output Token Management",
-    impact: "15-30% cost reduction",
+    impact: "Fewer output tokens per request",
     color: "text-purple-600",
     border: "border-purple-500/20",
     description:
@@ -194,7 +194,7 @@ export function CostTracking() {
         <p className="text-lg leading-relaxed text-foreground/90">
           LLM costs are the most unpredictable line item in your infrastructure
           budget. Unlike traditional compute where costs scale linearly with
-          traffic, agent costs can spike 10-50x based on prompt changes, retry
+          traffic, agent costs can spike sharply with prompt changes, retry
           loops, or context window growth — often without anyone noticing
           until the bill arrives.
         </p>
@@ -210,7 +210,7 @@ export function CostTracking() {
       <Card className="bg-card/50 border-primary/20">
         <CardContent className="pt-6">
           <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4">
-            Typical Agent Cost Breakdown
+            Example Agent Cost Breakdown (illustrative)
           </p>
           <div className="space-y-2">
             {costBreakdown.map((item) => (
@@ -231,10 +231,8 @@ export function CostTracking() {
             ))}
           </div>
           <p className="text-xs text-muted-foreground mt-4">
-            LLM tokens (input + output) dominate at 60%. Output tokens are
-            particularly expensive — 3-5x the cost of input tokens for most
-            models. Retries add 15% on average; optimizing retry logic has
-            outsized cost impact.
+            Illustrative split, not measured data. Attribute your own costs to
+            see where the money goes.
           </p>
         </CardContent>
       </Card>
@@ -288,8 +286,8 @@ export function CostTracking() {
           <p className="text-xs text-muted-foreground mt-3">
             Output tokens cost 3-5x more than input tokens. A 1,000-token
             response from GPT-4o costs $0.01 — but that&apos;s $10K/month at
-            1M requests. Pricing as of early 2025; check provider sites for
-            current rates.
+            1M requests. Prices are an example
+            snapshot and may be out of date; check provider sites.
           </p>
         </CardContent>
       </Card>
@@ -300,9 +298,8 @@ export function CostTracking() {
           Cost Optimization Strategies
         </h3>
         <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-          These five strategies, applied together, can reduce agent costs by
-          60-80% without meaningful quality degradation. Start with model
-          routing — it typically has the highest ROI.
+          Apply these five strategies one at a time and measure cost and
+          quality after each.
         </p>
         <div className="space-y-4">
           {optimizationStrategies.map((strategy) => (

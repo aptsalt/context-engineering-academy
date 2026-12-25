@@ -1,0 +1,17 @@
+[
+  {
+    "label": "Raw tool result (all 50 orders, all fields)",
+    "tokens": 7336,
+    "percentOfRaw": 100
+  },
+  {
+    "label": "Keep only 4 fields",
+    "tokens": 1792,
+    "percentOfRaw": 24.4
+  },
+  {
+    "label": "Keep 4 fields, first 5 orders plus a total count",
+    "tokens": 188,
+    "percentOfRaw": 2.6
+  }
+]

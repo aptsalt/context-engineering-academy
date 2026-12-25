@@ -278,7 +278,7 @@ async function getUser(userId: string) {
 //   "plan": "pro", "status": "active", "created": "2024-01-15",
 //   "recent_orders": [{"id":"ORD-1","total":99,"status":"shipped"}] }`,
       explanation:
-        "Filter tool outputs to only the fields the model needs to answer the user's question. This reduces context consumption by 90%+ and helps the model focus on relevant data. Flatten nested structures and truncate lists.",
+        "Filter tool outputs to only the fields the model needs to answer the user's question. This can cut context consumption sharply (see the token measurement in Designing Tools) and helps the model focus on relevant data. Flatten nested structures and truncate lists.",
     },
   },
   {
@@ -514,7 +514,7 @@ const ALL_TOOLS = [
 
 async function handleRequest(message: string) {
   // Model sees 50+ tool definitions (~8K tokens)
-  // With overlapping tools, it picks the wrong one 40% of time
+  // With overlapping tools, it often picks the wrong one
   const response = await llm.generate({
     tools: ALL_TOOLS,
     messages: [{ role: "user", content: message }],
@@ -522,7 +522,7 @@ async function handleRequest(message: string) {
   return response;
 }`,
       explanation:
-        "Loading all tools wastes context tokens on definitions the model doesn't need. Overlapping tools (searchUsers vs findUser vs lookupAccount) confuse the model. Research shows tool selection accuracy drops from 95% to 30% as tool count grows from 10 to 50+.",
+        "Loading all tools wastes context tokens on definitions the model doesn't need. Overlapping tools (searchUsers vs findUser vs lookupAccount) confuse the model. In the RAG-MCP stress test, sending only retrieved tools more than tripled selection accuracy, 43.13% against 13.62% (arXiv 2505.03275).",
     },
     good: {
       label: "RAG over tool descriptions for dynamic selection",
@@ -575,7 +575,7 @@ async function handleRequest(message: string) {
   return llm.generate({ tools, messages: [{ role: "user", content: message }] });
 }`,
       explanation:
-        "Embed tool descriptions in a vector index. For each request, find the most relevant tools via cosine similarity. Deduplicate by category to prevent overlapping tools. The model sees 5-8 focused tools instead of 50+, improving selection accuracy by 3x.",
+        "Embed tool descriptions in a vector index. For each request, find the most relevant tools via cosine similarity. Deduplicate by category to prevent overlapping tools. The model sees 5-8 focused tools instead of 50+, which in the RAG-MCP stress test more than tripled selection accuracy (arXiv 2505.03275).",
     },
   },
   {
@@ -667,7 +667,7 @@ export const antiPatterns: AntiPattern[] = [
     cause:
       "Adding tools incrementally without auditing for overlap. Three tools that all 'search records' — searchDB, querySQL, findRecords — each with slightly different schemas.",
     symptom:
-      "Model picks the wrong tool 40%+ of the time. Wastes tokens deliberating between similar options. Tool call chains become unpredictable. Research shows accuracy drops from 95% to 30% going from 10 to 50 tools.",
+      "Model often picks the wrong tool. Wastes tokens deliberating between similar options. Tool call chains become unpredictable. Selection gets harder as the tool list grows (RAG-MCP, arXiv 2505.03275).",
     fix: "Audit your tool registry for overlaps. Merge similar tools into one with optional parameters. Keep under 15 tools per task context. Use dynamic tool selection (RAG over tool descriptions) for large registries.",
     severity: "critical",
   },
@@ -692,7 +692,7 @@ export const antiPatterns: AntiPattern[] = [
       "Passing through raw API responses without filtering. Returning full database rows instead of relevant fields. No truncation on list results.",
     symptom:
       "Context window fills up fast. Model gets confused by irrelevant fields. Important information is buried in noise. Token costs increase dramatically with no quality improvement.",
-    fix: "Filter tool outputs to only fields the model needs. Truncate lists (return top 5, not all 500). Flatten nested structures. Remove internal IDs, timestamps, and metadata the model won't use. Aim for 90%+ reduction in raw response size.",
+    fix: "Filter tool outputs to only fields the model needs. Truncate lists (return top 5, not all 500). Flatten nested structures. Remove internal IDs, timestamps, and metadata the model won't use. Measure the token count before and after; the Designing Tools lesson has a runnable example.",
     severity: "high",
   },
   {
@@ -845,7 +845,7 @@ export const bestPractices: BestPractice[] = [
       {
         title: "Keep active tool sets under 15 per request",
         description:
-          "Research shows tool selection accuracy drops significantly beyond 20 tools. Use dynamic selection via RAG to keep the active set small while supporting large registries.",
+          "Tool selection gets harder as the tool list grows (arXiv 2505.03275). Use dynamic selection via RAG to keep the active set small while supporting large registries.",
       },
       {
         title: "Index tool descriptions for semantic search",

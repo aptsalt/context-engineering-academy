@@ -81,7 +81,7 @@ export const chapters: Chapter[] = [
     id: "playground",
     number: 11,
     title: "Interactive Playground",
-    subtitle: "Build a context window and watch an agent improve in real-time",
+    subtitle: "Build a context window and compare scripted example responses",
     icon: "play",
   },
 ];
@@ -201,7 +201,7 @@ async function answerQuestion(question: string) {
   return response;
 }`,
       explanation:
-        "Cramming all documents into context wastes tokens, degrades performance, and causes context rot. Research shows performance drops sharply past ~32K tokens even in 1M-token windows.",
+        "Cramming all documents into context wastes tokens, degrades performance, and causes context rot. Position matters too: models use information in the middle of long inputs less reliably (Liu et al., Lost in the Middle, arXiv 2307.03172).",
     },
     good: {
       label: "Retrieve only what's relevant",
@@ -409,7 +409,7 @@ const response = await llm.generate({
   messages,
 });`,
       explanation:
-        "With 50+ tools, especially overlapping ones (searchDatabase vs querySQL vs findRecords), the model wastes tokens reading tool definitions and often picks the wrong tool. Studies show accuracy drops 3x with large tool sets.",
+        "With 50+ tools, especially overlapping ones (searchDatabase vs querySQL vs findRecords), the model wastes tokens reading tool definitions and often picks the wrong tool. In one stress test, retrieving only relevant tools more than tripled selection accuracy (arXiv 2505.03275).",
     },
     good: {
       label: "Dynamic tool selection via RAG",
@@ -448,7 +448,7 @@ async function runAgent(task: string) {
   return response;
 }`,
       explanation:
-        "Uses vector search over tool descriptions to dynamically select only the most relevant tools for each task. Keeps the toolset small and focused. Research shows keeping under 30 tools gives 3x better tool selection accuracy.",
+        "Uses vector search over tool descriptions to dynamically select only the most relevant tools for each task. Keeps the toolset small and focused. In one stress test, retrieving only relevant tools more than tripled selection accuracy, 43.13% against 13.62% (arXiv 2505.03275).",
     },
   },
   {
@@ -625,7 +625,7 @@ export const antiPatterns: AntiPattern[] = [
     cause:
       "RAG retrieves documents that contradict each other, or system prompt instructions conflict with few-shot examples.",
     symptom:
-      "Agent flip-flops between answers, produces internally contradictory responses, or confidently asserts both sides of a contradiction. Microsoft research showed a 39% average performance drop.",
+      "Agent flip-flops between answers, produces internally contradictory responses, or confidently asserts both sides of a contradiction. A related effect: Laban et al. measured an average 39% drop from single-turn to multi-turn conversations (arXiv 2505.06120).",
     fix: "Deduplicate and reconcile retrieved documents before injecting into context. Establish clear information hierarchy: system prompt > verified facts > retrieved docs > conversation history.",
     severity: "high",
   },
@@ -637,7 +637,7 @@ export const antiPatterns: AntiPattern[] = [
     cause:
       "Providing 30+ tools, especially ones with similar descriptions (e.g., searchDB vs querySQL vs findRecords).",
     symptom:
-      "Agent picks wrong tools, calls tools unnecessarily, or wastes tokens deliberating between similar options. 3x worse tool selection accuracy with bloated toolsets.",
+      "Agent picks wrong tools, calls tools unnecessarily, or wastes tokens deliberating between similar options. Selection accuracy falls with bloated toolsets (RAG-MCP, arXiv 2505.03275).",
     fix: "Use RAG over tool descriptions to dynamically select 5-10 relevant tools per task. Ensure each tool has a unique, non-overlapping description. If a human can't decide which tool to use, neither can the model.",
     severity: "high",
   },
@@ -714,7 +714,7 @@ export const bestPractices: BestPractice[] = [
       {
         title: "A focused 300 tokens > unfocused 100K tokens",
         description:
-          "More context is not better context. Research shows performance peaks well below maximum window sizes.",
+          "More context is not better context. Long inputs are not used evenly (Liu et al., arXiv 2307.03172).",
       },
       {
         title: "Use structured formats",
@@ -839,7 +839,7 @@ export const resources: Resource[] = [
     type: "paper",
     source: "arXiv",
     description:
-      "How LLM agents can evolve their own contexts — +10.6% improvement on agent benchmarks.",
+      "How LLM agents can evolve their own contexts — the ACE authors report +10.6% on agent benchmarks (arXiv 2510.04618).",
   },
   {
     title: "LangChain Context Engineering Notebooks",

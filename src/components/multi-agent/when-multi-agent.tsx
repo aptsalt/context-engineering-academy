@@ -12,7 +12,7 @@ const singleAgentLimits = [
   {
     limit: "Tool Overload",
     description:
-      "A single agent given 20+ tools struggles to select the right one. Studies show tool selection accuracy drops 3x when toolsets exceed 30 tools. The model wastes tokens reading irrelevant tool descriptions.",
+      "A single agent given 20+ tools struggles to select the right one. Selection gets harder as toolsets grow (RAG-MCP, arXiv 2505.03275). The model wastes tokens reading irrelevant tool descriptions.",
     threshold: "Agent needs more than 10 tools for a single task",
   },
   {
@@ -73,7 +73,7 @@ const costBenefitRows = [
     factor: "Token Cost",
     singleAgent: "Lower total tokens",
     multiAgent: "Higher total, but each call is more focused",
-    verdict: "Multi-agent costs 2-5x more",
+    verdict: "Multi-agent usually costs more",
   },
   {
     factor: "Quality (complex tasks)",

@@ -483,7 +483,7 @@ Final confidence = weighted average of per-dimension confidence
       id: "context-isolation-saves-tokens",
       title: "Isolation Is Efficiency",
       description:
-        "Without context isolation, every agent receives every piece of data. A search agent does not need the synthesis template. Isolation reduced token usage by 54% in this pipeline.",
+        "Without context isolation, every agent receives every piece of data. A search agent does not need the synthesis template. Isolation keeps each agent's context to what its task needs.",
       linkedComponents: ["context-isolation", "inter-agent-messaging"],
     },
     {

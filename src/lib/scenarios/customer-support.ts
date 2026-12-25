@@ -408,7 +408,7 @@ Agent: "I can see you're a Pro-tier member since January 2023. How can I help yo
     {
       id: "diminishing-returns",
       title: "Know When You're Done",
-      description: "Going from 85 to 95 requires memory — a specialized component. In production, evaluate whether the last 10% justifies the added complexity and token cost.",
+      description: "In this scripted demo the last step up, from 85 to 95, is assigned to memory, a specialized component. In production, measure whether that last gain justifies the added complexity and token cost.",
       linkedComponents: ["memory"],
     },
   ],

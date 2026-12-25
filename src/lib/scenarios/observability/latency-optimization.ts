@@ -425,7 +425,7 @@ Span 4: tool-execution       820ms (39.0%)
       id: "spans-find-bottlenecks",
       title: "Spans Find Bottlenecks Instantly",
       description:
-        "End-to-end latency tells you it's slow. Span breakdowns tell you where. In this case, tool execution was 73% of total latency — without span visibility, you'd waste time investigating the LLM call or network layer. Always instrument span-level timing for multi-step agent pipelines.",
+        "End-to-end latency tells you it's slow. Span breakdowns tell you where. In this invented incident, tool execution was 73% of total latency — without span visibility, you'd waste time investigating the LLM call or network layer. Always instrument span-level timing for multi-step agent pipelines.",
       linkedComponents: ["latency-tracing", "span-breakdown"],
     },
     {
@@ -439,14 +439,14 @@ Span 4: tool-execution       820ms (39.0%)
       id: "slos-quantify-urgency",
       title: "SLOs Quantify Urgency",
       description:
-        "Without SLO data, 'it's slow' is subjective. With SLO data, you know: error budget is 500% consumed, 580 users abandoned, and NPS will drop 8 points. SLOs turn performance discussions from opinions into business decisions with clear thresholds.",
+        "Without SLO data, 'it's slow' is subjective. With SLO data you can say how much of the error budget is gone and how many users gave up (500% and 580 in this invented incident). SLOs turn performance discussions from opinions into business decisions with clear thresholds.",
       linkedComponents: ["slo-dashboard", "latency-tracing"],
     },
     {
       id: "caching-is-invisible-infrastructure",
       title: "Caching Is Invisible Infrastructure",
       description:
-        "Tool result caching and connection pooling saved ~1.2s per request — but they were invisible until they disappeared. Cache hit rates went from 45% to 0% after the SDK migration. Monitor your caches: when they fail, latency doesn't degrade gracefully — it jumps.",
+        "In this invented incident, tool result caching and connection pooling saved ~1.2s per request — but they were invisible until they disappeared. Cache hit rates went from 45% to 0% after the SDK migration. Monitor your caches: when they fail, latency doesn't degrade gracefully — it jumps.",
       linkedComponents: ["cache-hit-rates", "queue-monitoring"],
     },
   ],

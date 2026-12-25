@@ -377,7 +377,7 @@ Query asks about "international employees" — ensure response does NOT include 
       id: "retrieval-before-generation",
       title: "Retrieve Before You Generate",
       description:
-        "Without retrieval, LLMs hallucinate confidently. The jump from score 5 to 50 comes entirely from actually retrieving documents. Every RAG system must solve retrieval quality before optimizing generation.",
+        "Without retrieval, an LLM can answer confidently about documents it has never seen. In this scripted demo the step from 5 to 50 is assigned to retrieving documents. Every RAG system must solve retrieval quality before optimizing generation.",
       linkedComponents: ["doc-chunking", "embedding-model", "vector-search"],
     },
     {

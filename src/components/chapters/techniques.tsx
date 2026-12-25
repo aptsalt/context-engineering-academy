@@ -81,7 +81,7 @@ const techniques = [
     name: "Think Tool / Scratchpad Reasoning",
     badge: "Advanced",
     description:
-      'Give the model a separate "thinking" workspace to process information without cluttering the main context. Anthropic reported a 54% improvement on the airline domain of the tau-bench benchmark (anthropic.com/engineering/claude-think-tool).',
+      'Give the model a separate "thinking" workspace to process information without cluttering the main context. Anthropic reported a 54% relative improvement (pass^1 from 0.370 to 0.570, Claude 3.7 Sonnet with an optimized prompt) on the airline domain of the tau-bench benchmark (anthropic.com/engineering/claude-think-tool).',
     howItWorks: [
       "Provide a 'think' tool the agent can call to reason through complex decisions",
       "Thinking output is isolated from the main conversation context",

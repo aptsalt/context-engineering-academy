@@ -45,7 +45,7 @@ const strategies = [
       "Fuse the two lists using Reciprocal Rank Fusion (RRF) or weighted scoring",
       "Return the merged, fused results",
     ],
-    strengths: "Consistently outperforms either approach alone in benchmarks. Catches both semantic and keyword matches. Handles diverse query types.",
+    strengths: "Often does better than either approach alone. Catches both semantic and keyword matches. Handles diverse query types.",
     weaknesses: "Requires maintaining two indices (vector + inverted). Slightly higher latency. Need to tune fusion weights.",
   },
 ];
@@ -61,7 +61,7 @@ const rerankers = [
     name: "ColBERT (v2)",
     type: "Open-source",
     description: "Late interaction model — encodes query and document tokens separately, then computes fine-grained similarity. Faster than traditional cross-encoders.",
-    performance: "Near cross-encoder quality at 100x the speed",
+    performance: "Much faster than a cross-encoder, with competitive quality",
   },
   {
     name: "BGE Reranker (BAAI)",

@@ -18,9 +18,9 @@
 
 ### Interactive Playgrounds
 
-Toggle context components on/off and watch the agent's response quality change in real-time. Playgrounds offer toggleable context components and quality scores from 0-100; the Context Engineering playground has 5 scenarios and the other five have 3 each.
+Toggle context components on and off to see a different example response. The playgrounds are scripted demos: every response and 0-100 score was written by hand, no model is called, and nothing is measured. The Context Engineering playground has 5 scenarios and the other five have 3 each.
 
-| Empty (Score: 12) | Partial (Score: 55) | Full (Score: 95) |
+| Empty (scripted score 12) | Partial (scripted score 55) | Full (scripted score 95) |
 |:---:|:---:|:---:|
 | ![Empty](public/screenshots/playground-context-engineering-academy-empty.png) | ![Partial](public/screenshots/playground-context-engineering-academy-partial.png) | ![Full](public/screenshots/playground-context-engineering-academy-full.png) |
 
@@ -50,7 +50,19 @@ Each academy includes:
 - Anti-patterns with severity levels and fixes
 - Best practices checklists
 - Curated resources (papers, blogs, repos)
-- Interactive playground with real-time quality scoring
+- Interactive playground with scripted responses and scores
+
+---
+
+## One measurement you can reproduce
+
+Trimming one tool result (a committed synthetic list of 50 orders, compact JSON, o200k_base tokenizer):
+
+- Raw result: 7336 tokens
+- Keep only 4 fields: 1792 tokens (24.4% of raw)
+- Keep 4 fields, first 5 orders plus a total count: 188 tokens (2.6% of raw)
+
+After `npm ci`, `npm run measure` recomputes these offline and `npm test` checks that the lesson (Tool Use & MCP, Designing Tools) shows the same numbers. Other data and tokenizers give other numbers, and fewer tokens does not by itself mean better answers.
 
 ---
 
@@ -76,6 +88,8 @@ npm ci
 npm run dev        # http://localhost:3000/context-engineering-academy
 
 npm run lint
+npm test
+npm run measure
 npm run typecheck
 npm run build      # static export to out/
 ```

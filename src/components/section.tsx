@@ -28,6 +28,9 @@ export function Section({
           </div>
         </div>
       </FadeIn>
+      <p className="text-xs text-muted-foreground mb-6 border-l-2 border-border pl-3">
+        Code samples, scenarios, targets and figures here are illustrations, not measurements, unless a source is cited next to them.
+      </p>
       <FadeIn delay={100}>
         {children}
       </FadeIn>

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 const scalingProblem = [
   {
     tools: "5-10",
-    accuracy: "95%+",
+    accuracy: "High",
     tokens: "~1,500",
     verdict: "Optimal",
     color: "text-green-600",
@@ -13,7 +13,7 @@ const scalingProblem = [
   },
   {
     tools: "10-20",
-    accuracy: "85-90%",
+    accuracy: "Good",
     tokens: "~4,000",
     verdict: "Acceptable",
     color: "text-yellow-600",
@@ -22,7 +22,7 @@ const scalingProblem = [
   },
   {
     tools: "20-50",
-    accuracy: "50-70%",
+    accuracy: "Falling",
     tokens: "~10,000",
     verdict: "Degraded",
     color: "text-orange-600",
@@ -31,7 +31,7 @@ const scalingProblem = [
   },
   {
     tools: "50+",
-    accuracy: "30-40%",
+    accuracy: "Poor",
     tokens: "15,000+",
     verdict: "Broken",
     color: "text-red-600",
@@ -129,9 +129,10 @@ export function ToolSelection() {
         </p>
         <p className="text-muted-foreground leading-relaxed">
           This is one of the highest-leverage optimizations in tool-using
-          agents. Research from UC Berkeley (Gorilla) and LangChain (Bigtool)
-          shows that tool selection accuracy drops dramatically as tool count
-          increases — from 95% with 10 tools to 30% with 50+.
+          agents. In one stress test, retrieving only the relevant tools more than
+          tripled selection accuracy (43.13% against a 13.62% baseline, Gan
+          and Sun, arXiv 2505.03275). The bands below are rules of thumb, not
+          measurements.
         </p>
       </div>
 
@@ -283,8 +284,8 @@ export function ToolSelection() {
           Dynamic tool selection is not premature optimization — it is{" "}
           <strong>essential architecture</strong> for any agent with more than
           15-20 tools. Without it, you are paying the full context cost of
-          every tool definition on every request and accepting a 3x degradation
-          in tool selection accuracy. The investment in a tool index pays back
+          every tool definition on every request and risking much worse
+          tool selection (arXiv 2505.03275). The investment in a tool index pays back
           on every single request.
         </p>
       </div>

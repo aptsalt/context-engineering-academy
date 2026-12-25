@@ -42,7 +42,7 @@ const techniques = [
       "When a task arrives, embed the task description",
       "Search for most similar tool descriptions (top-k, e.g., 8)",
       "Only include matched tools in the LLM call",
-      "Reduces context usage and improves tool selection accuracy by 3x",
+      "Reduces context usage and can improve tool selection accuracy (RAG-MCP, arXiv 2505.03275)",
     ],
     when: "Large tool registries (30+ tools), tools with overlapping descriptions, agent platforms",
     source: "LangChain Bigtool",
@@ -81,7 +81,7 @@ const techniques = [
     name: "Think Tool / Scratchpad Reasoning",
     badge: "Advanced",
     description:
-      'Give the model a separate "thinking" workspace to process information without cluttering the main context. Up to 54% improvement on specialized benchmarks.',
+      'Give the model a separate "thinking" workspace to process information without cluttering the main context. Anthropic reported a 54% improvement on the airline domain of the tau-bench benchmark (anthropic.com/engineering/claude-think-tool).',
     howItWorks: [
       "Provide a 'think' tool the agent can call to reason through complex decisions",
       "Thinking output is isolated from the main conversation context",
@@ -96,7 +96,7 @@ const techniques = [
     name: "Information Hierarchy",
     badge: "Design Pattern",
     description:
-      "Establish clear precedence rules for conflicting information in context. Prevents context clash — a 39% performance drop when information conflicts.",
+      "Establish clear precedence rules for conflicting information in context. Helps prevent context clash. (Related: Laban et al. measured an average 39% drop from single-turn to multi-turn conversations, arXiv 2505.06120.)",
     howItWorks: [
       "Define hierarchy: system prompt > verified facts > RAG docs > conversation history",
       "Deduplicate retrieved documents before injection",

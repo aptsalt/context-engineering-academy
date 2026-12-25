@@ -142,7 +142,7 @@ const patterns = [
       "Especially effective for reasoning and analysis tasks",
     ],
     weaknesses: [
-      "3-5x more expensive than single-agent (multiple full analyses)",
+      "Several times more expensive than single-agent (multiple full analyses)",
       "Significantly higher latency (multiple rounds)",
       "Debate can converge on a wrong answer if all agents share a bias",
       "Diminishing returns beyond 3 agents in most cases",

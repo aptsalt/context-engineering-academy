@@ -18,7 +18,7 @@
 
 ### Interactive Playgrounds
 
-Toggle context components on and off to see a different example response. The playgrounds are scripted demos: every response and 0-100 score was written by hand, no model is called, and nothing is measured. The Context Engineering playground has 5 scenarios and the other five have 3 each.
+Toggle context components on and off to see a different example response. The playgrounds are scripted demos: every response and 0-100 score is a fixed, authored value, no model is called, and nothing is measured. The Context Engineering playground has 5 scenarios and the other five have 3 each.
 
 | Empty (scripted score 5) | Partial (scripted score 45) | Full (scripted score 95) |
 |:---:|:---:|:---:|
